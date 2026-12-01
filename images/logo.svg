@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="こそためデザイン">
+  <!-- こそためデザインのマーク:家の屋根と大きな「こ」(元のロゴの形をもとに、ホームページの色に合わせたもの) -->
+  <circle cx="32" cy="32" r="31" fill="#16302A"/>
+  <circle cx="32" cy="32" r="27.5" fill="none" stroke="#F5F3EC" stroke-opacity="0.18" stroke-width="1.5"/>
+  <path d="M14.5 29 L32 13.5 L49.5 29" fill="none" stroke="#D4F57A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 30 L42.6 27.8 L43.6 32.8 L36.6 39.4 L33 36.4 L36.8 33 L21.8 34.6 Z" fill="#F5F3EC"/>
+  <path d="M21.6 43.4 L44.8 40.8 L45.7 47.2 L22.4 49.6 Z" fill="#F5F3EC"/>
+</svg>
