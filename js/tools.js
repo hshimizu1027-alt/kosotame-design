@@ -1,0 +1,264 @@
+/* =========================================================
+   かんたん相談ナビ ・ 料金シミュレーター
+   どちらも、この画面の中だけで計算します(どこにも送信しません)
+   ========================================================= */
+(function () {
+  "use strict";
+
+  /* ---------- サービスの一覧 ---------- */
+  var SERVICES = {
+    ai:   { en: "AI Support",   name: "AI活用サポート",                  text: "あなたの仕事に合わせて、AIの使いどころと「聞き方」を一緒に見つけます。まずはお一人で使えるようになるところから始めましょう。" },
+    auto: { en: "Automation",   name: "業務効率化・自動化",              text: "くり返しの多い作業を見つけて、AIや便利な仕組みで手間を減らします。空いた時間を、本来の仕事に使えるようにします。" },
+    sns:  { en: "SNS & Movie",  name: "SNS運用・AI動画制作",             text: "何を、どの順番で発信するかを一緒に考え、AI動画で無理なく続けられる発信の形を作ります。" },
+    web:  { en: "Website",      name: "ホームページ制作・Web集客改善",   text: "強みが伝わるホームページを作り、公開したあとも、問い合わせにつながる形へ少しずつ改善します。" },
+    line: { en: "LINE",         name: "LINE公式アカウント・Lステップ構築運用", text: "お客様との連絡窓口をLINEに整え、自動で届くメッセージや案内の流れを組み立てます。" }
+  };
+
+  /* =========================================================
+     かんたん相談ナビ
+     ========================================================= */
+  var QUESTIONS = [
+    {
+      q: "いまの状況に、いちばん近いのは?",
+      choices: [
+        { t: "AIを使ってみたいけど、何から始めればいいか分からない", s: { ai: 3 } },
+        { t: "AIは使っているけど、仕事に活かしきれていない", s: { ai: 2, auto: 1 } },
+        { t: "毎日のくり返し作業を、もっと減らしたい", s: { auto: 3 } },
+        { t: "お客さまを増やしたい・もっと知ってほしい", s: { sns: 1, web: 1, line: 1 } }
+      ]
+    },
+    {
+      q: "相談したいのは、誰の仕事ですか?",
+      choices: [
+        { t: "自分ひとりの仕事", s: { ai: 1 } },
+        { t: "小さなチームや、家族の仕事", s: { auto: 1 } },
+        { t: "会社やお店、全体の仕事", s: { web: 1, line: 1 } }
+      ]
+    },
+    {
+      q: "これから力を入れたいのは?",
+      choices: [
+        { t: "SNSや動画で発信したい", s: { sns: 3 } },
+        { t: "ホームページを作りたい・見直したい", s: { web: 3 } },
+        { t: "来てくれたお客さまと、つながり続けたい", s: { line: 3 } },
+        { t: "発信より、まず手元の作業を整えたい", s: { auto: 2, ai: 1 } }
+      ]
+    },
+    {
+      q: "AIやパソコンの操作は、得意なほうですか?",
+      choices: [
+        { t: "まったく自信がない", s: { ai: 2 }, level: 0 },
+        { t: "少しなら使える", s: { ai: 1 }, level: 1 },
+        { t: "わりと使えるほう", s: { auto: 1 }, level: 2 }
+      ]
+    }
+  ];
+
+  var START = [
+    ["AIに何をお願いできるのか、身近な例から一緒に確かめます", "あなたの仕事で「時間がかかっていること」を3つ書き出します", "その中の1つを、AIで試すところから始めます"],
+    ["今の使い方を見せていただき、つまずいている所を整理します", "あなたの仕事に合った「聞き方の型」を作ります", "うまくいった使い方を、くり返し使える形に残します"],
+    ["今の作業の流れを、一緒に書き出します", "AIや仕組みに任せられる所を見つけます", "小さく試して、効果があったものから広げます"]
+  ];
+
+  var navi = document.getElementById("navi");
+  var stage = document.getElementById("naviStage");
+  var countEl = document.getElementById("naviCount");
+  var barEl = document.getElementById("naviBar");
+  var answers = [];
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function showQuestion(i) {
+    stage.textContent = "";
+    countEl.textContent = "質問 " + (i + 1) + " / " + QUESTIONS.length;
+    barEl.style.width = (i / QUESTIONS.length * 100) + "%";
+
+    var wrap = el("div");
+    wrap.appendChild(el("p", "navi__q", QUESTIONS[i].q));
+    var list = el("div", "navi__choices");
+    QUESTIONS[i].choices.forEach(function (c, ci) {
+      var b = el("button", "navi__choice");
+      b.type = "button";
+      b.appendChild(el("span", null, String.fromCharCode(65 + ci)));
+      b.appendChild(document.createTextNode(c.t));
+      if (answers[i] === ci) b.classList.add("is-picked");
+      b.addEventListener("click", function () {
+        answers[i] = ci;
+        b.classList.add("is-picked");
+        setTimeout(function () {
+          if (i + 1 < QUESTIONS.length) showQuestion(i + 1);
+          else showResult();
+        }, 260);
+      });
+      list.appendChild(b);
+    });
+    wrap.appendChild(list);
+    if (i > 0) {
+      var back = el("button", "navi__back", "ひとつ前に戻る");
+      back.type = "button";
+      back.addEventListener("click", function () { showQuestion(i - 1); });
+      wrap.appendChild(back);
+    }
+    stage.appendChild(wrap);
+  }
+
+  function showResult() {
+    var score = { ai: 0, auto: 0, sns: 0, web: 0, line: 0 };
+    var level = 1;
+    answers.forEach(function (ci, qi) {
+      var c = QUESTIONS[qi].choices[ci];
+      Object.keys(c.s).forEach(function (k) { score[k] += c.s[k]; });
+      if (c.level != null) level = c.level;
+    });
+    // 同点のときは、この順番を優先する
+    var order = ["ai", "auto", "sns", "web", "line"];
+    var ranked = order.slice().sort(function (a, b) { return score[b] - score[a] || order.indexOf(a) - order.indexOf(b); });
+    var main = SERVICES[ranked[0]];
+    var sub = SERVICES[ranked[1]];
+    var steps = ranked[0] === "auto" ? START[2] : START[Math.min(level, 1)];
+
+    countEl.textContent = "診断の結果";
+    barEl.style.width = "100%";
+    stage.textContent = "";
+
+    var wrap = el("div");
+    wrap.appendChild(el("p", "result__label", "あなたに合いそうな相談"));
+
+    var m = el("div", "result__main");
+    m.appendChild(el("p", "result__en", main.en));
+    m.appendChild(el("p", "result__title", main.name));
+    m.appendChild(el("p", "result__text", main.text));
+    wrap.appendChild(m);
+
+    var s = el("div", "result__sub");
+    s.appendChild(el("p", null, "あわせて相談すると、より進めやすいこと"));
+    var sp = el("p");
+    sp.appendChild(el("strong", null, sub.name));
+    s.appendChild(sp);
+    wrap.appendChild(s);
+
+    var st = el("div", "result__steps");
+    st.appendChild(el("p", null, "はじめの一歩(例)"));
+    var ul = el("ul");
+    steps.forEach(function (t) { ul.appendChild(el("li", null, t)); });
+    st.appendChild(ul);
+    wrap.appendChild(st);
+
+    var act = el("div", "result__actions");
+    var a = el("a", "btn btn--dark", "この内容で無料相談する");
+    a.href = "#contact";
+    act.appendChild(a);
+    var again = el("button", "btn btn--ghost", "もう一度やる");
+    again.type = "button";
+    again.addEventListener("click", function () { answers = []; showQuestion(0); });
+    act.appendChild(again);
+    wrap.appendChild(act);
+
+    stage.appendChild(wrap);
+    if (navi.getBoundingClientRect().top < 0) navi.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  if (stage) showQuestion(0);
+
+  /* =========================================================
+     料金シミュレーター
+     金額が決まったら、下の PRICES に数字を入れる(単位:円)。
+     例) ai: [30000, 80000, 150000]  ← ライト・スタンダード・しっかり の順
+     null のあいだは「準備中」と表示されます。
+     ========================================================= */
+  var PRICES = {
+    ai:   [null, null, null],
+    auto: [null, null, null],
+    sns:  [null, null, null],
+    web:  [null, null, null],
+    line: [null, null, null]
+  };
+  var LEVELS = [
+    { name: "ライト", note: "まず試したい" },
+    { name: "スタンダード", note: "しっかり形に" },
+    { name: "じっくり", note: "伴走してほしい" }
+  ];
+  var SUBNOTE = {
+    ai: "個人の方から、社内での活用まで",
+    auto: "くり返し作業を減らす",
+    sns: "発信の企画と動画づくり",
+    web: "制作と、公開後の改善",
+    line: "LINEの窓口づくり"
+  };
+
+  var form = document.getElementById("estimateForm");
+  var listEl = document.getElementById("estimateList");
+  var totalEl = document.getElementById("estimateTotal");
+  var picked = {}; // { ai: 1, web: 0 } のように、選んだ量を入れる
+
+  function yen(n) { return n.toLocaleString("ja-JP") + "円"; }
+
+  function renderSummary() {
+    listEl.textContent = "";
+    var keys = Object.keys(picked);
+    if (!keys.length) {
+      listEl.appendChild(el("li", "estimate__empty", "左のサービスを選ぶと、ここに表示されます。"));
+      totalEl.textContent = "―";
+      return;
+    }
+    var sum = 0, allSet = true;
+    keys.forEach(function (k) {
+      var p = PRICES[k][picked[k]];
+      if (p == null) allSet = false; else sum += p;
+      var li = el("li");
+      li.appendChild(el("span", null, SERVICES[k].name + "(" + LEVELS[picked[k]].name + ")"));
+      li.appendChild(el("span", null, p == null ? "準備中" : yen(p) + "〜"));
+      listEl.appendChild(li);
+    });
+    totalEl.textContent = allSet ? yen(sum) + "〜" : "準備中";
+  }
+
+  if (form) {
+    Object.keys(SERVICES).forEach(function (k) {
+      var box = el("div", "est");
+      var head = el("button", "est__head");
+      head.type = "button";
+      head.setAttribute("aria-pressed", "false");
+      head.appendChild(el("span", "est__check"));
+      var nm = el("span", "est__name", SERVICES[k].name);
+      nm.appendChild(el("small", null, SUBNOTE[k]));
+      head.appendChild(nm);
+      box.appendChild(head);
+
+      var lv = el("div", "est__levels");
+      var lvButtons = LEVELS.map(function (L, li) {
+        var b = el("button", "est__level", L.name);
+        b.type = "button";
+        b.appendChild(el("small", null, L.note));
+        b.addEventListener("click", function () {
+          picked[k] = li;
+          lvButtons.forEach(function (x, xi) { x.classList.toggle("is-picked", xi === li); });
+          renderSummary();
+        });
+        lv.appendChild(b);
+        return b;
+      });
+      box.appendChild(lv);
+
+      head.addEventListener("click", function () {
+        var on = !box.classList.contains("is-on");
+        box.classList.toggle("is-on", on);
+        head.setAttribute("aria-pressed", on ? "true" : "false");
+        if (on) {
+          picked[k] = 1; // はじめは「スタンダード」を選んだ状態にする
+          lvButtons.forEach(function (x, xi) { x.classList.toggle("is-picked", xi === 1); });
+        } else {
+          delete picked[k];
+        }
+        renderSummary();
+      });
+      form.appendChild(box);
+    });
+    renderSummary();
+  }
+})();
