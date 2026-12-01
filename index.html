@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>松本市のAI活用サポート・相談 | こそためデザイン</title>
+<meta name="description" content="長野県松本市・安曇野市・塩尻市のAI活用サポート「こそためデザイン」。ChatGPTなどAIの使い方が分からない個人の方から、中小企業・個人事業主の方まで。AI・SNS・ホームページ・LINEを組み合わせて「できた」に変えます。最初のご相談は無料です。">
+<link rel="canonical" href="https://www.kosotame.com/">
+<meta name="theme-color" content="#16302A">
+
+<!-- SNSで共有されたときの表示(OGP) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="こそためデザイン">
+<meta property="og:title" content="こそためデザイン | AIの「わからない」を、「できた」に。">
+<meta property="og:description" content="長野県松本市のAI活用サポート。まずは、あなた1人の困りごとから。AI・Web・SNS・動画を組み合わせて、使える形にしていく相談パートナーです。最初のご相談は無料。">
+<meta property="og:url" content="https://www.kosotame.com/">
+<!-- 共有用の画像(1200×630)は、あとで images/ogp.jpg として入れる -->
+<meta property="og:image" content="https://www.kosotame.com/images/ogp.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- 検索エンジン向けの情報(事業の内容・対応エリア・よくある質問)。
+     Googleビジネスプロフィールに住所を登録したら、同じ住所をここにも足すとよい -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://www.kosotame.com/#business",
+      "name": "こそためデザイン",
+      "url": "https://www.kosotame.com/",
+      "logo": "https://www.kosotame.com/images/logo.svg",
+      "image": "https://www.kosotame.com/images/kosotame-profile.jpg",
+      "slogan": "AIの「わからない」を、「できた」に。",
+      "description": "長野県松本市・安曇野市・塩尻市を中心に、AIの使い方に悩む個人の方から中小企業・個人事業主の方まで、AI活用サポート・業務効率化・SNS運用・AI動画制作・ホームページ制作・LINE公式アカウント構築を行う相談パートナーです。",
+      "areaServed": [
+        { "@type": "City", "name": "松本市", "containedInPlace": { "@type": "AdministrativeArea", "name": "長野県" } },
+        { "@type": "City", "name": "安曇野市", "containedInPlace": { "@type": "AdministrativeArea", "name": "長野県" } },
+        { "@type": "City", "name": "塩尻市", "containedInPlace": { "@type": "AdministrativeArea", "name": "長野県" } }
+      ],
+      "knowsAbout": ["生成AI", "ChatGPT", "AI活用", "業務効率化", "SNSマーケティング", "AI動画制作", "ホームページ制作", "LINE公式アカウント", "Lステップ"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "サービス",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI活用サポート" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "業務効率化・自動化" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SNS運用・AI動画制作" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ホームページ制作・Web集客改善" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "LINE公式アカウント・Lステップ構築運用" } }
+        ]
+      },
+      "founder": { "@type": "Person", "name": "こそため先生", "jobTitle": "代表" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "会社ではなく、個人でも相談できますか?", "acceptedAnswer": { "@type": "Answer", "text": "はい。まずはお一人の困りごとからのご相談を歓迎しています。" } },
+        { "@type": "Question", "name": "AIのことがよく分からなくても、相談できますか?", "acceptedAnswer": { "@type": "Answer", "text": "はい。「何から始めればいいか分からない」という段階からのご相談を前提にしています。専門用語を使わずにご説明します。" } },
+        { "@type": "Question", "name": "料金はいくらですか?", "acceptedAnswer": { "@type": "Answer", "text": "最初のご相談は無料です。そのあとの料金は、ご相談の内容によって変わるため、お話をうかがったうえでお見積もりをお出しします。" } },
+        { "@type": "Question", "name": "5つのサービスのうち、1つだけでも頼めますか?", "acceptedAnswer": { "@type": "Answer", "text": "はい。必要なものだけを選んでご相談いただけます。" } },
+        { "@type": "Question", "name": "どの地域の方が対象ですか?", "acceptedAnswer": { "@type": "Answer", "text": "長野県の松本市・安曇野市・塩尻市の個人の方、中小企業・個人事業主の方を中心に対応しています。それ以外の地域の方も、まずはご相談ください。" } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- 最初に一瞬だけ出るあいさつ画面 -->
+<div class="opening" id="opening" aria-hidden="true">
+  <p class="opening__logo" data-split>こそためデザイン</p>
+  <span class="opening__line"></span>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<a class="skip" href="#main">本文へ移動</a>
+
+<!-- 1. ヘッダー -->
+<header class="header" id="header">
+  <div class="header__inner">
+    <a class="header__logo" href="#top" aria-label="こそためデザイン トップへ">
+      <img class="header__logo-img" src="images/logo.svg" alt="" width="40" height="40">
+      <span class="header__name">こそためデザイン</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="メインメニュー">
+      <ul class="nav__list">
+        <li><a href="#about"><span class="nav__en">About</span>私たちについて</a></li>
+        <li><a href="#service"><span class="nav__en">Service</span>サービス</a></li>
+        <li><a href="#check"><span class="nav__en">Check</span>相談ナビ</a></li>
+        <li><a href="#estimate"><span class="nav__en">Simulator</span>料金</a></li>
+        <li><a href="#works"><span class="nav__en">Works</span>サンプル</a></li>
+        <li><a href="#faq"><span class="nav__en">FAQ</span>よくある質問</a></li>
+      </ul>
+      <a class="btn btn--dark nav__cta" href="#contact" data-magnetic>相談してみる</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">
+      <span class="menu-btn__bar"></span>
+      <span class="menu-btn__bar"></span>
+      <span class="visually-hidden">メニューを開く</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 2. メインビジュアル -->
+  <section class="hero" id="top">
+    <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero__inner">
+      <div class="hero__text">
+        <p class="hero__eyebrow"><span class="hero__dot"></span>長野県松本市のAI活用サポート</p>
+        <h1 class="hero__title">
+          <span class="hero__row" data-split>AIの「わからない」を、</span>
+          <span class="hero__row hero__row--accent" data-split>「できた」に。</span>
+        </h1>
+        <p class="hero__lead" data-reveal>
+          AIは、ツールの使い方より先に、<br class="pc-only">「どう使うか」を考えるところから。<br>
+          あなた1人の困りごとに合わせて、<br class="pc-only">AI・Web・SNS・動画の使い方を、一緒に形にします。
+        </p>
+        <div class="hero__actions" data-reveal>
+          <a class="btn btn--dark" href="#contact" data-magnetic>相談してみる<span class="btn__arrow" aria-hidden="true"></span></a>
+          <a class="btn btn--ghost" href="#check">かんたん相談ナビ</a>
+        </div>
+      </div>
+
+      <!-- 相談のイメージ(AIとのやりとり風の見せ方。実際のお客様とのやりとりではない) -->
+      <figure class="chat" data-reveal aria-label="相談のイメージ">
+        <figcaption class="chat__label"><span></span>相談のイメージ</figcaption>
+        <p class="chat__bubble chat__bubble--you">毎週の報告書づくりに、2時間もかかっていて……。AIで何とかなりますか?</p>
+        <p class="chat__bubble chat__bubble--ai" id="chatAnswer" data-text="なりますよ。まずは、いつも書いている項目を3つ教えてください。そこから、あなた専用の「型」を一緒に作りましょう。"></p>
+      </figure>
+    </div>
+    <a class="hero__scroll" href="#worry" aria-label="下へ進む">
+      <span>Scroll</span><i></i>
+    </a>
+  </section>
+
+  <!-- 流れる言葉の帯(2段・逆向き) -->
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon__row ribbon__row--en">
+      <div class="ribbon__track">
+        <span>AI</span><b></b><span>Web</span><b></b><span>SNS</span><b></b><span>Movie</span><b></b><span>LINE</span><b></b>
+        <span>AI</span><b></b><span>Web</span><b></b><span>SNS</span><b></b><span>Movie</span><b></b><span>LINE</span><b></b>
+      </div>
+    </div>
+    <div class="ribbon__row ribbon__row--ja">
+      <div class="ribbon__track ribbon__track--reverse">
+        <span>学ぶ</span><em>/</em><span>つくる</span><em>/</em><span>ととのえる</span><em>/</em><span>広げる</span><em>/</em>
+        <span>学ぶ</span><em>/</em><span>つくる</span><em>/</em><span>ととのえる</span><em>/</em><span>広げる</span><em>/</em>
+        <span>学ぶ</span><em>/</em><span>つくる</span><em>/</em><span>ととのえる</span><em>/</em><span>広げる</span><em>/</em>
+        <span>学ぶ</span><em>/</em><span>つくる</span><em>/</em><span>ととのえる</span><em>/</em><span>広げる</span><em>/</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 悩み -->
+  <section class="section worry" id="worry">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="section-head__en">Concerns</p>
+        <h2 class="section-head__ja">こんなこと、<br class="sp-only">ありませんか。</h2>
+      </div>
+      <ul class="worry__list">
+        <li class="worry__item" data-reveal><span class="worry__num">01</span><p>ChatGPTを使ってはみたけれど、何に使えばいいのか、いまだにピンとこない</p></li>
+        <li class="worry__item" data-reveal><span class="worry__num">02</span><p>聞き方が悪いのか、思ったような答えが返ってこない</p></li>
+        <li class="worry__item" data-reveal><span class="worry__num">03</span><p>ツールが多すぎて、どれを選べばいいのか分からない</p></li>
+        <li class="worry__item" data-reveal><span class="worry__num">04</span><p>周りは使いこなしているのに、自分だけ取り残されている気がする</p></li>
+        <li class="worry__item" data-reveal><span class="worry__num">05</span><p>本業が忙しくて、SNSや動画、ホームページまで手が回らない</p></li>
+        <li class="worry__item" data-reveal><span class="worry__num">06</span><p>AIで作ってみたけれど「それっぽい」止まりで、仕事に使える形にならない</p></li>
+      </ul>
+      <p class="worry__answer" data-reveal>ひとりの困りごとが解けると、<br>まわりの仕事も、少しずつ変わり始めます。</p>
+    </div>
+  </section>
+
+  <!-- 4. こそためデザインについて -->
+  <section class="section about" id="about">
+    <div class="container about__grid">
+      <div class="about__text">
+        <div class="section-head" data-reveal>
+          <p class="section-head__en">About</p>
+          <h2 class="section-head__ja">こそためデザインについて</h2>
+        </div>
+        <p class="about__statement" id="statement">AIは、入れることが目的ではありません。あなたの毎日の困りごとを見つけて、使える形にすること。ひとりの「できた」が増えると、チームの仕事も、少しずつ変わっていきます。</p>
+        <p class="about__body" data-reveal>
+          こそためデザインは、長野県松本市・安曇野市・塩尻市を中心に、AIの使い方に悩む個人の方から、中小企業・個人事業主の方までを支える相談パートナーです。いきなり会社全体を変えるのではなく、まずはお一人の仕事から。AI・Web・SNS・動画を組み合わせて、企画から制作・運用まで伴走します。
+        </p>
+      </div>
+      <div class="about__visual" data-reveal>
+        <!-- 写真はUnsplashの無料写真(仮)。あとでご自分の写真に差し替えるときは、src の名前を変える
+             about-craftsman.jpg : https://unsplash.com/photos/CB3lRHb15l0
+             about-laptop.jpg    : https://unsplash.com/photos/Rt7WIJIIvyk -->
+        <figure class="photo photo--tall mask-reveal">
+          <img src="images/about-craftsman.jpg" alt="工房の作業台で仕事をする職人のイメージ写真" width="1000" height="1250" loading="lazy" style="object-position: 40% 35%;">
+        </figure>
+        <figure class="photo photo--small mask-reveal">
+          <img src="images/about-laptop.jpg" alt="窓辺の木のテーブルに置かれたノートパソコンのイメージ写真" width="800" height="1200" loading="lazy" style="object-position: 50% 62%;">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 5つのサービス(タイル型) -->
+  <section class="section service" id="service">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="section-head__en">Service</p>
+        <h2 class="section-head__ja">5つのサービス</h2>
+        <p class="section-head__desc">必要なものを、必要な分だけ。<br class="sp-only">お一人の相談からお受けしています。</p>
+      </div>
+
+      <div class="bento">
+        <article class="tile tile--main" data-reveal>
+          <div class="tile__head"><span class="tile__num">01</span><span class="tile__en">AI Support</span></div>
+          <h3 class="tile__title">AI活用サポート<br><small>個人の方から、社内での活用まで</small></h3>
+          <p class="tile__text">あなたの仕事に合わせて、AIの使いどころと「聞き方」を一緒に見つけます。まずはお一人で使えるようになり、それをチームへ広げていく進め方です。</p>
+          <div class="tile__prompt" aria-hidden="true">
+            <span class="tile__prompt-line"></span>
+            <span class="tile__prompt-line tile__prompt-line--short"></span>
+            <span class="tile__prompt-cursor"></span>
+          </div>
+          <ul class="tile__tags"><li>使いどころ探し</li><li>聞き方のコツ</li><li>ツール選び</li><li>社内への広げ方</li></ul>
+        </article>
+        <article class="tile" data-reveal>
+          <div class="tile__head"><span class="tile__num">02</span><span class="tile__en">Automation</span></div>
+          <h3 class="tile__title">業務効率化・自動化</h3>
+          <p class="tile__text">くり返しの多い作業を見つけて、AIや便利な仕組みで手間を減らします。</p>
+        </article>
+        <article class="tile" data-reveal>
+          <div class="tile__head"><span class="tile__num">03</span><span class="tile__en">SNS &amp; Movie</span></div>
+          <h3 class="tile__title">SNS運用・AI動画制作</h3>
+          <p class="tile__text">何を、どの順番で発信するかを一緒に考え、AI動画で続けやすい形にします。</p>
+        </article>
+        <article class="tile tile--wide" data-reveal>
+          <div class="tile__head"><span class="tile__num">04</span><span class="tile__en">Website</span></div>
+          <h3 class="tile__title">ホームページ制作・Web集客改善</h3>
+          <p class="tile__text">強みが伝わるホームページを作り、公開したあとも、問い合わせにつながる形へ少しずつ改善します。</p>
+        </article>
+        <article class="tile tile--wide tile--dark" data-reveal>
+          <div class="tile__head"><span class="tile__num">05</span><span class="tile__en">LINE</span></div>
+          <h3 class="tile__title">LINE公式アカウント・<br class="sp-only">Lステップ構築運用</h3>
+          <p class="tile__text">お客様との連絡窓口をLINEに整え、自動で届くメッセージや案内の流れを組み立てます。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- かんたん相談ナビ(選んだ答えから、合いそうなサービスを表示する。AIではなく、この画面の中だけで計算する) -->
+  <section class="section navi" id="check">
+    <div class="container">
+      <div class="section-head section-head--center" data-reveal>
+        <p class="section-head__en">Check</p>
+        <h2 class="section-head__ja">かんたん相談ナビ</h2>
+        <p class="section-head__desc">4つの質問に答えるだけで、<br class="sp-only">あなたに合いそうな相談が分かります。</p>
+      </div>
+
+      <div class="navi__box" id="navi" data-reveal>
+        <div class="navi__top">
+          <p class="navi__count" id="naviCount">質問 1 / 4</p>
+          <div class="navi__bar"><span id="naviBar"></span></div>
+        </div>
+        <div class="navi__stage" id="naviStage" aria-live="polite"></div>
+        <p class="navi__note">選んだ答えは、この画面の中だけで使います。どこにも送られません。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 料金シミュレーター(金額は準備中。js/tools.js の PRICES に金額を入れると表示される) -->
+  <section class="section estimate" id="estimate">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="section-head__en">Simulator</p>
+        <h2 class="section-head__ja">料金シミュレーター</h2>
+        <p class="section-head__desc">気になるサービスと、お手伝いの量を選んでください。</p>
+      </div>
+
+      <div class="estimate__grid">
+        <div class="estimate__form" id="estimateForm" data-reveal></div>
+        <aside class="estimate__result" data-reveal>
+          <p class="estimate__label">選んだ内容</p>
+          <ul class="estimate__list" id="estimateList">
+            <li class="estimate__empty">左のサービスを選ぶと、ここに表示されます。</li>
+          </ul>
+          <div class="estimate__total">
+            <span>目安の合計</span>
+            <strong id="estimateTotal">―</strong>
+          </div>
+          <p class="estimate__note" id="estimateNote">※ 料金は、ただいま準備中です。最初のご相談は無料なので、まずはお気軽にご相談ください。</p>
+          <a class="btn btn--dark estimate__btn" href="#contact" data-magnetic>この内容で無料相談する<span class="btn__arrow" aria-hidden="true"></span></a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 制作・活用サンプル -->
+  <section class="section works" id="works">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="section-head__en">Works</p>
+        <h2 class="section-head__ja">制作・活用サンプル</h2>
+        <p class="section-head__desc">代表がAIを使って、実際に作ったものです。</p>
+      </div>
+
+      <div class="works__list">
+        <article class="work" data-reveal>
+          <div class="work__visual mask-reveal">
+            <div class="phone">
+              <div class="phone__screen phone__screen--drama">
+                <span class="phone__badge">AI実写ドラマ</span>
+                <p class="phone__title">家づくり劇場</p>
+                <p class="phone__sub">15秒のショートドラマ</p>
+                <span class="phone__play" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+          <div class="work__body">
+            <p class="work__cat">AI動画制作</p>
+            <h3 class="work__title">AIショートドラマ「家づくり劇場」</h3>
+            <p class="work__text">家づくりの「あるある」を、15秒のAI実写ドラマにしたシリーズです。夫婦と娘の3人家族が、家づくりの本音を「心の声」で漏らしてしまう内容で、第6話のYouTubeショートは10万回再生を超えました。</p>
+          </div>
+        </article>
+
+        <article class="work work--reverse" data-reveal>
+          <div class="work__visual mask-reveal">
+            <div class="phone">
+              <div class="phone__screen phone__screen--lp">
+                <span class="lp__chip"></span>
+                <span class="lp__h"></span>
+                <span class="lp__h lp__h--short"></span>
+                <span class="lp__p"></span>
+                <span class="lp__p"></span>
+                <span class="lp__btn">LINE</span>
+                <span class="lp__card"></span>
+                <span class="lp__card"></span>
+              </div>
+            </div>
+          </div>
+          <div class="work__body">
+            <p class="work__cat">ホームページ制作</p>
+            <h3 class="work__title">AI動画ガイドの入り口ページ</h3>
+            <p class="work__text">YouTubeから来た方を、LINEの友だち追加へ案内するための1ページです。スマートフォンで見る方が多いことを考えて、迷わず読み進められる流れにしました。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 選ばれる理由 -->
+  <section class="section reason" id="reason">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="section-head__en">Reason</p>
+        <h2 class="section-head__ja">こそためデザインが<br class="sp-only">できること</h2>
+      </div>
+      <div class="reason__list">
+        <div class="reason__item" data-reveal>
+          <span class="reason__num">01</span>
+          <h3 class="reason__title">「わからない」から相談できる</h3>
+          <p>専門用語は使いません。何が分からないのかを一緒に整理するところから始めます。</p>
+        </div>
+        <div class="reason__item" data-reveal>
+          <span class="reason__num">02</span>
+          <h3 class="reason__title">ひとりから、チームへ</h3>
+          <p>まずはお一人の仕事で「できた」を作り、それをまわりへ広げていく進め方です。いきなり会社全体を変えることはしません。</p>
+        </div>
+        <div class="reason__item" data-reveal>
+          <span class="reason__num">03</span>
+          <h3 class="reason__title">制作もディレクションも、同じ担当</h3>
+          <p>基本的に1人で運営しています。制作の実務と進め方の管理、両方の経験がある代表が、相談から制作・運用まで担当します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 相談の流れ -->
+  <section class="section flow" id="flow">
+    <div class="container flow__grid">
+      <div class="section-head flow__head" data-reveal>
+        <p class="section-head__en">Flow</p>
+        <h2 class="section-head__ja">相談の流れ</h2>
+        <p class="section-head__desc">ご相談から運用まで、<br>5つのステップで進めます。</p>
+      </div>
+      <div class="flow__track" id="flowList">
+        <span class="flow__line" aria-hidden="true"><span class="flow__line-fill" id="flowFill"></span></span>
+        <ol class="flow__list">
+          <li class="flow__item" data-reveal>
+            <span class="flow__step">Step 01</span>
+            <h3>ご相談</h3>
+            <p>今のお困りごとや、やってみたいことをお聞かせください。AIのことがよく分からない段階でも大丈夫です。</p>
+          </li>
+          <li class="flow__item" data-reveal>
+            <span class="flow__step">Step 02</span>
+            <h3>困りごとの整理</h3>
+            <p>お話をもとに、どこに時間がかかっているか、何から取り組むとよいかを整理します。</p>
+          </li>
+          <li class="flow__item" data-reveal>
+            <span class="flow__step">Step 03</span>
+            <h3>ご提案・お見積もり</h3>
+            <p>進め方と内容、お見積もりをご提案します。内容にご納得いただいてから進めます。</p>
+          </li>
+          <li class="flow__item" data-reveal>
+            <span class="flow__step">Step 04</span>
+            <h3>一緒に形にする</h3>
+            <p>AIの使い方づくり、ホームページや動画の制作、LINEの設定などを、確認しながら進めます。</p>
+          </li>
+          <li class="flow__item" data-reveal>
+            <span class="flow__step">Step 05</span>
+            <h3>使いながら改善</h3>
+            <p>使い始めてからが本番です。使ってみた結果を見ながら、少しずつ改善を重ねます。</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. 代表者紹介 -->
+  <section class="section profile" id="profile">
+    <div class="container profile__grid">
+      <figure class="photo photo--portrait mask-reveal" data-reveal>
+        <img src="images/kosotame-profile.jpg" alt="こそためデザイン代表 こそため先生" width="641" height="816" loading="lazy" style="object-position: 50% 20%;">
+      </figure>
+      <div class="profile__body">
+        <div class="section-head" data-reveal>
+          <p class="section-head__en">Profile</p>
+          <h2 class="section-head__ja">代表者紹介</h2>
+        </div>
+        <p class="profile__role" data-reveal>こそためデザイン 代表</p>
+        <p class="profile__name" data-reveal>こそため先生</p>
+        <p class="profile__lead" data-reveal>非エンジニアの私でも、<br>AIで「できること」が<br class="sp-only">大きく増えました。</p>
+        <div class="profile__text" data-reveal>
+          <p>住宅業界で15年、住宅・不動産業界では通算20年以上。エンジニアとはまったく無縁の、AIとは真逆ともいえる道を歩いてきました。その後、SNS運用の会社、AIスクールの会社を経て、こそためデザインを始めました。</p>
+          <p>何も分からない「ど素人」の状態からAIに触れて、ホームページや動画づくり、集客の仕組みまで、自分の手でできることが大きく増えました。その経験から、AIはツールの使い方より先に、「どう使うかを考える力」から身につけるのが近道だと実感しています。この「できた」を、同じように悩んでいる多くの人に届けたいと思っています。</p>
+          <p>集客まわりも、ひと通り手がけてきました。SNSマーケティングや集客の設計、制作の実務、全体の進め方を決めるディレクションまで、まとめてご相談いただけます。</p>
+          <p>個人でも、家づくりの「あるある」を15秒のAI実写ドラマにしたシリーズ「家づくり劇場」を制作・発信しています。第6話のYouTubeショートは、10万回再生を超えました。</p>
+        </div>
+        <div class="help" data-reveal>
+          <p class="help__title">こんなご相談に乗れます</p>
+          <ul class="help__list">
+            <li><span>01</span>AIを、何から・どう始めればいいか</li>
+            <li><span>02</span>SNSマーケティング・集客のこと</li>
+            <li><span>03</span>ホームページや動画など、制作物のこと</li>
+          </ul>
+          <p class="help__message">「まったく分からない」ところから、できるようになった私だから、同じ目線でお話しできます。まずは無料のご相談から、気軽に頼ってください。</p>
+          <a class="btn btn--dark" href="#contact" data-magnetic>無料で相談してみる<span class="btn__arrow" aria-hidden="true"></span></a>
+        </div>
+        <dl class="career" data-reveal>
+          <dt class="career__title">これまでの歩み</dt>
+          <dd>
+            <ul class="career__list">
+              <li><span>住宅業界</span><span>15年</span></li>
+              <li><span>住宅・不動産業界</span><span>通算20年以上</span></li>
+              <li><span>SNS運用の会社</span></li>
+              <li><span>AIスクールの会社</span></li>
+              <li><span>こそためデザイン 代表</span><span>現在</span></li>
+            </ul>
+          </dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FAQ -->
+  <section class="section faq" id="faq">
+    <div class="container container--narrow">
+      <div class="section-head section-head--center" data-reveal>
+        <p class="section-head__en">FAQ</p>
+        <h2 class="section-head__ja">よくある質問</h2>
+      </div>
+      <div class="faq__list">
+        <details class="faq__item" data-reveal>
+          <summary><span class="faq__q">Q</span>会社ではなく、個人でも相談できますか?<i aria-hidden="true"></i></summary>
+          <div class="faq__a"><p>はい。まずはお一人の困りごとからのご相談を歓迎しています。</p></div>
+        </details>
+        <details class="faq__item" data-reveal>
+          <summary><span class="faq__q">Q</span>AIのことがよく分からなくても、相談できますか?<i aria-hidden="true"></i></summary>
+          <div class="faq__a"><p>はい。「何から始めればいいか分からない」という段階からのご相談を前提にしています。専門用語を使わずにご説明します。</p></div>
+        </details>
+        <details class="faq__item" data-reveal>
+          <summary><span class="faq__q">Q</span>料金はいくらですか?<i aria-hidden="true"></i></summary>
+          <div class="faq__a"><p>最初のご相談は無料です。そのあとの料金は、ご相談の内容によって変わるため、お話をうかがったうえでお見積もりをお出しします。</p></div>
+        </details>
+        <details class="faq__item" data-reveal>
+          <summary><span class="faq__q">Q</span>5つのサービスのうち、1つだけでも頼めますか?<i aria-hidden="true"></i></summary>
+          <div class="faq__a"><p>はい。必要なものだけを選んでご相談いただけます。</p></div>
+        </details>
+        <details class="faq__item" data-reveal>
+          <summary><span class="faq__q">Q</span>どの地域の方が対象ですか?<i aria-hidden="true"></i></summary>
+          <div class="faq__a"><p>長野県の松本市・安曇野市・塩尻市の個人の方、中小企業・個人事業主の方を中心に対応しています。それ以外の地域の方も、まずはご相談ください。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. お問い合わせ -->
+  <section class="contact" id="contact">
+    <div class="contact__glow" aria-hidden="true"></div>
+    <div class="container contact__inner">
+      <p class="section-head__en section-head__en--light" data-reveal>Contact</p>
+      <h2 class="contact__title" data-reveal>あなたの「わからない」を、<br>聞かせてください。</h2>
+      <p class="contact__badge" data-reveal>まずは無料のご相談から</p>
+      <p class="contact__text" data-reveal>困りごとがはっきりしていなくても大丈夫です。<br class="pc-only">LINEから、お気軽にメッセージをお送りください。</p>
+      <div class="contact__action" data-reveal>
+        <!-- LINE公式アカウント「こそためデザイン」の友だち追加リンク -->
+        <a class="btn btn--line" href="https://line.me/R/ti/p/@062nplxp" target="_blank" rel="noopener" data-magnetic>
+          <span class="btn--line__icon" aria-hidden="true">LINE</span>LINEで相談する
+        </a>
+        <p class="contact__note">友だち追加のあと、メッセージを送るだけでご相談いただけます。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 12. フッター -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <p class="footer__logo"><img src="images/logo.svg" alt="" width="36" height="36">こそためデザイン</p>
+      <p class="footer__copy">AIの「わからない」を、「できた」に。</p>
+      <p class="footer__area">対応エリア:長野県 松本市・安曇野市・塩尻市<br>AI活用サポート・SNS運用・ホームページ制作・LINE構築のご相談をお受けしています。</p>
+      <!-- SNSのリンク:href="" の中にアドレスを入れると表示される(空のあいだは表示されない) -->
+      <ul class="sns" aria-label="SNS">
+        <li><a href="" target="_blank" rel="noopener" data-sns>YouTube</a></li>
+        <li><a href="" target="_blank" rel="noopener" data-sns>Instagram</a></li>
+        <li><a href="" target="_blank" rel="noopener" data-sns>note</a></li>
+      </ul>
+    </div>
+    <ul class="footer__nav">
+      <li><a href="#about">私たちについて</a></li>
+      <li><a href="#service">サービス</a></li>
+      <li><a href="#works">サンプル</a></li>
+      <li><a href="#flow">相談の流れ</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+      <li><a href="#contact">お問い合わせ</a></li>
+    </ul>
+  </div>
+  <p class="footer__small">&copy; <span id="year">2026</span> こそためデザイン</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/tools.js"></script>
+</body>
+</html>
