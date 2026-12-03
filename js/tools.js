@@ -171,93 +171,108 @@
 
   /* =========================================================
      料金シミュレーター
-     金額が決まったら、下の PRICES に数字を入れる(単位:円)。
-     例) ai: [30000, 80000, 150000]  ← ライト・スタンダード・しっかり の順
-     null のあいだは「準備中」と表示されます。
+     金額を変えるときは、下の MENU の price(円)を書きかえる。
+       unit: "once"  … 1回の料金   unit: "month" … 毎月の料金
+       from: true    … 「〜(から)」を付ける
+       pick: "one"   … どれか1つを選ぶ(プラン)  pick: "any" … いくつでも選べる
      ========================================================= */
-  var PRICES = {
-    ai:   [null, null, null],
-    auto: [null, null, null],
-    sns:  [null, null, null],
-    web:  [null, null, null],
-    line: [null, null, null]
-  };
-  var LEVELS = [
-    { name: "ライト", note: "まず試したい" },
-    { name: "スタンダード", note: "しっかり形に" },
-    { name: "じっくり", note: "伴走してほしい" }
-  ];
-  var SUBNOTE = {
-    ai: "個人の方から、社内での活用まで",
-    auto: "くり返し作業を減らす",
-    sns: "発信の企画と動画づくり",
-    web: "ホームページとGoogleマップ",
-    line: "LINEの窓口づくり"
+  var MENU = {
+    ai: { pick: "one", note: "個人の方から、お店・社内での活用まで", items: [
+      { name: "ライト", price: 9800, unit: "month", from: false },
+      { name: "スタンダード", price: 29800, unit: "month", from: false },
+      { name: "じっくり", price: 49800, unit: "month", from: false }
+    ] },
+    auto: { pick: "any", note: "予約や連絡など、くり返しの作業を自動に", items: [
+      { name: "自動化のしくみづくり", price: 29800, unit: "once", from: true }
+    ] },
+    sns: { pick: "any", note: "AIショート動画と、SNSの運用代行", items: [
+      { name: "AIショート動画(1本)", price: 9800, unit: "once", from: true },
+      { name: "SNS運用代行", price: 99800, unit: "month", from: true }
+    ] },
+    web: { pick: "any", note: "ホームページ制作と、そのあとの保守", items: [
+      { name: "ホームページ制作", price: 49800, unit: "once", from: true },
+      { name: "保守・メンテナンス", price: 4980, unit: "month", from: false }
+    ] },
+    line: { pick: "any", note: "LINE公式アカウントの設定と運用代行", items: [
+      { name: "LINE公式アカウントの設定", price: 49800, unit: "once", from: true },
+      { name: "LINE運用代行", price: 49800, unit: "month", from: true }
+    ] }
   };
 
   var form = document.getElementById("estimateForm");
   var listEl = document.getElementById("estimateList");
-  var totalEl = document.getElementById("estimateTotal");
-  var picked = {}; // { ai: 1, web: 0 } のように、選んだ量を入れる
+  var onceEl = document.getElementById("estimateOnce");
+  var monthEl = document.getElementById("estimateMonth");
+  var chosen = {}; // { ai: [1], web: [0, 1] } のように、選んだ項目の番号を入れる
 
   function yen(n) { return n.toLocaleString("ja-JP") + "円"; }
+  function priceText(it) { return (it.unit === "month" ? "月 " : "") + yen(it.price) + (it.from ? "〜" : ""); }
 
   function renderSummary() {
     listEl.textContent = "";
-    var keys = Object.keys(picked);
-    if (!keys.length) {
-      listEl.appendChild(el("li", "estimate__empty", "左のサービスを選ぶと、ここに表示されます。"));
-      totalEl.textContent = "―";
-      return;
-    }
-    var sum = 0, allSet = true;
-    keys.forEach(function (k) {
-      var p = PRICES[k][picked[k]];
-      if (p == null) allSet = false; else sum += p;
-      var li = el("li");
-      li.appendChild(el("span", null, SERVICES[k].name + "(" + LEVELS[picked[k]].name + ")"));
-      li.appendChild(el("span", null, p == null ? "準備中" : yen(p) + "〜"));
-      listEl.appendChild(li);
+    var once = 0, month = 0, onceFrom = false, monthFrom = false, count = 0;
+    Object.keys(chosen).forEach(function (k) {
+      chosen[k].forEach(function (i) {
+        var it = MENU[k].items[i];
+        count++;
+        if (it.unit === "month") { month += it.price; monthFrom = monthFrom || it.from; }
+        else { once += it.price; onceFrom = onceFrom || it.from; }
+        var li = el("li");
+        li.appendChild(el("span", null, (MENU[k].pick === "one" ? SERVICES[k].name + "(" + it.name + ")" : it.name)));
+        li.appendChild(el("span", null, priceText(it)));
+        listEl.appendChild(li);
+      });
     });
-    totalEl.textContent = allSet ? yen(sum) + "〜" : "準備中";
+    if (!count) listEl.appendChild(el("li", "estimate__empty", "左のサービスを選ぶと、ここに表示されます。"));
+    function setTotal(target, text) {
+      target.textContent = text || "―";
+      if (text) target.appendChild(el("small", null, "(税込)"));
+    }
+    setTotal(onceEl, once ? yen(once) + (onceFrom ? "〜" : "") : "");
+    setTotal(monthEl, month ? "月 " + yen(month) + (monthFrom ? "〜" : "") : "");
   }
 
   if (form) {
     Object.keys(SERVICES).forEach(function (k) {
+      var m = MENU[k];
       var box = el("div", "est");
       var head = el("button", "est__head");
       head.type = "button";
       head.setAttribute("aria-pressed", "false");
       head.appendChild(el("span", "est__check"));
       var nm = el("span", "est__name", SERVICES[k].name);
-      nm.appendChild(el("small", null, SUBNOTE[k]));
+      nm.appendChild(el("small", null, m.note));
       head.appendChild(nm);
       box.appendChild(head);
 
-      var lv = el("div", "est__levels");
-      var lvButtons = LEVELS.map(function (L, li) {
-        var b = el("button", "est__level", L.name);
+      var opts = el("div", "est__levels" + (m.items.length === 3 ? "" : " est__levels--list"));
+      var optButtons = m.items.map(function (it, i) {
+        var b = el("button", "est__level", it.name);
         b.type = "button";
-        b.appendChild(el("small", null, L.note));
+        b.appendChild(el("small", null, priceText(it)));
         b.addEventListener("click", function () {
-          picked[k] = li;
-          lvButtons.forEach(function (x, xi) { x.classList.toggle("is-picked", xi === li); });
+          var cur = chosen[k] || [];
+          if (m.pick === "one") cur = [i];
+          else if (cur.indexOf(i) >= 0) { if (cur.length > 1) cur = cur.filter(function (x) { return x !== i; }); }
+          else cur = cur.concat([i]).sort();
+          chosen[k] = cur;
+          optButtons.forEach(function (x, xi) { x.classList.toggle("is-picked", cur.indexOf(xi) >= 0); });
           renderSummary();
         });
-        lv.appendChild(b);
+        opts.appendChild(b);
         return b;
       });
-      box.appendChild(lv);
+      box.appendChild(opts);
 
       head.addEventListener("click", function () {
         var on = !box.classList.contains("is-on");
         box.classList.toggle("is-on", on);
         head.setAttribute("aria-pressed", on ? "true" : "false");
         if (on) {
-          picked[k] = 1; // はじめは「スタンダード」を選んだ状態にする
-          lvButtons.forEach(function (x, xi) { x.classList.toggle("is-picked", xi === 1); });
+          chosen[k] = [0]; // はじめは1つ目の項目を選んだ状態にする
+          optButtons.forEach(function (x, xi) { x.classList.toggle("is-picked", xi === 0); });
         } else {
-          delete picked[k];
+          delete chosen[k];
         }
         renderSummary();
       });
