@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <!-- 「?v=」の数字は、見た目や動きのファイルを直したら1つ増やす(古いファイルが残らないようにするため) -->
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=6">
 
 <!-- 検索エンジン向けの情報(事業の内容・対応エリア・よくある質問)。
      Googleビジネスプロフィールに住所を登録したら、同じ住所をここにも足すとよい -->
@@ -68,7 +68,7 @@
       "mainEntity": [
         { "@type": "Question", "name": "会社ではなく、個人でも相談できますか?", "acceptedAnswer": { "@type": "Answer", "text": "はい。まずはお一人の困りごとからのご相談を歓迎しています。" } },
         { "@type": "Question", "name": "AIのことがよく分からなくても、相談できますか?", "acceptedAnswer": { "@type": "Answer", "text": "はい。「何から始めればいいか分からない」という段階からのご相談を前提にしています。専門用語を使わずにご説明します。" } },
-        { "@type": "Question", "name": "料金はいくらですか?", "acceptedAnswer": { "@type": "Answer", "text": "最初のご相談は無料です。そのあとの料金は、ご相談の内容によって変わるため、お話をうかがったうえでお見積もりをお出しします。" } },
+        { "@type": "Question", "name": "料金はいくらですか?", "acceptedAnswer": { "@type": "Answer", "text": "最初のご相談は無料です。サービスごとの料金の目安は、このページの料金シミュレーターでご確認いただけます。実際の金額は、内容に合わせてお見積もりします。" } },
         { "@type": "Question", "name": "5つのサービスのうち、1つだけでも頼めますか?", "acceptedAnswer": { "@type": "Answer", "text": "はい。必要なものだけを選んでご相談いただけます。" } },
         { "@type": "Question", "name": "どの地域の方が対象ですか?", "acceptedAnswer": { "@type": "Answer", "text": "長野県の松本市・安曇野市・塩尻市の個人の方、中小企業・個人事業主の方を中心に対応しています。それ以外の地域の方も、まずはご相談ください。" } }
       ]
@@ -284,7 +284,7 @@
     </div>
   </section>
 
-  <!-- 料金シミュレーター(金額は準備中。js/tools.js の PRICES に金額を入れると表示される) -->
+  <!-- 料金シミュレーター(金額は js/tools.js の MENU で変えられる) -->
   <section class="section estimate" id="estimate">
     <div class="container">
       <div class="section-head" data-reveal>
@@ -301,10 +301,18 @@
             <li class="estimate__empty">左のサービスを選ぶと、ここに表示されます。</li>
           </ul>
           <div class="estimate__total">
-            <span>目安の合計</span>
-            <strong id="estimateTotal">―</strong>
+            <span>はじめにかかる費用</span>
+            <strong id="estimateOnce">―</strong>
           </div>
-          <p class="estimate__note" id="estimateNote">※ 料金は、ただいま準備中です。最初のご相談は無料なので、まずはお気軽にご相談ください。</p>
+          <div class="estimate__total">
+            <span>毎月かかる費用</span>
+            <strong id="estimateMonth">―</strong>
+          </div>
+          <ul class="estimate__note" id="estimateNote">
+            <li>※ 金額はすべて税込みです。「〜」の付いた金額は目安で、内容に合わせてお見積もりします。</li>
+            <li>※ Lステップの月額利用料、ドメイン代・サーバー代、有料のAIツールの利用料など、ほかのサービスに支払う料金は別途必要です。</li>
+            <li>※ 最初のご相談は無料です。</li>
+          </ul>
           <a class="btn btn--dark estimate__btn" href="#contact" data-magnetic>この内容で無料相談する<span class="btn__arrow" aria-hidden="true"></span></a>
         </aside>
       </div>
@@ -496,7 +504,7 @@
         </details>
         <details class="faq__item" data-reveal>
           <summary><span class="faq__q">Q</span>料金はいくらですか?<i aria-hidden="true"></i></summary>
-          <div class="faq__a"><p>最初のご相談は無料です。そのあとの料金は、ご相談の内容によって変わるため、お話をうかがったうえでお見積もりをお出しします。</p></div>
+          <div class="faq__a"><p>最初のご相談は無料です。サービスごとの料金の目安は、このページの料金シミュレーターでご確認いただけます。実際の金額は、内容に合わせてお見積もりします。</p></div>
         </details>
         <details class="faq__item" data-reveal>
           <summary><span class="faq__q">Q</span>5つのサービスのうち、1つだけでも頼めますか?<i aria-hidden="true"></i></summary>
@@ -556,7 +564,7 @@
   <p class="footer__small">&copy; <span id="year">2026</span> こそためデザイン</p>
 </footer>
 
-<script src="js/main.js?v=4"></script>
-<script src="js/tools.js?v=4"></script>
+<script src="js/main.js?v=6"></script>
+<script src="js/tools.js?v=6"></script>
 </body>
 </html>
