@@ -455,6 +455,21 @@ h1, h2, h3 { font-feature-settings: "palt"; }
 .lp__p { height: 5px; margin: 0 16px; background: #dde4ec; border-radius: 2px; }
 .lp__btn { margin: 8px 16px; padding: 7px 0; border-radius: 6px; background: var(--line-green); color: #fff; font-size: 9px; font-weight: 700; text-align: center; }
 .lp__card { height: 30px; margin: 0 16px; background: #f3f6fa; border-radius: 6px; }
+/* サンプル:LINEの画面 */
+.phone__screen--line { background: #8cabd9; display: flex; flex-direction: column; gap: 10px; padding: 0 12px 14px; }
+.ln__bar { margin: 0 -12px; padding: 12px 14px; background: #2c3e55; color: #fff; font-size: 11px; font-weight: 700; }
+.ln__bubble { align-self: flex-start; max-width: 92%; padding: 8px 10px; border-radius: 12px; border-top-left-radius: 3px; background: #fff; color: #1b2420; font-size: 9.5px; line-height: 1.6; }
+.ln__img { width: 86%; border-radius: 10px; }
+/* サンプル:ブラウザの画面 */
+.browser { width: min(100%, 380px); border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.55); transform: rotate(-2deg); transition: transform 1s var(--ease); }
+.work:hover .browser { transform: rotate(0deg) translateY(-6px); }
+.browser__bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: var(--paper-2); }
+.browser__bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(22, 48, 42, 0.25); }
+.browser__bar span { margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: var(--white); font-family: var(--en); font-size: 10px; color: var(--muted); }
+.work__link {
+  display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; padding: 10px 20px; border-radius: 999px;
+  background: var(--line-green); color: #fff; font-size: 14px; font-weight: 700;
+}
 .work__cat { display: inline-block; font-size: 12px; font-weight: 700; color: var(--forest); letter-spacing: 0.12em; margin-bottom: 12px; padding: 3px 12px; border-radius: 999px; background: var(--lime); }
 .work__title { font-weight: 700; font-size: clamp(21px, 5vw, 28px); color: var(--forest); line-height: 1.55; margin-bottom: 14px; }
 
