@@ -593,6 +593,12 @@ h1, h2, h3 { font-feature-settings: "palt"; }
   transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 .sns a:hover { background: var(--lime); color: var(--forest); border-color: var(--lime); }
+.footer__line {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 8px 18px 8px 10px; border-radius: 999px;
+  background: #06C755; color: #fff; font-size: 14px; font-weight: 700; transition: opacity 0.3s;
+}
+.footer__line span { padding: 2px 7px; border-radius: 6px; background: #fff; color: #06C755; font-family: var(--en); font-size: 11px; font-weight: 800; }
+.footer__line:hover { opacity: 0.85; }
 .footer__nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; font-size: 14px; }
 .footer__nav a { transition: color 0.3s; }
 .footer__nav a:hover { color: var(--lime); }
