@@ -470,6 +470,10 @@ h1, h2, h3 { font-feature-settings: "palt"; }
   display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; padding: 10px 20px; border-radius: 999px;
   background: var(--line-green); color: #fff; font-size: 14px; font-weight: 700;
 }
+.work__link--yt { background: #e62117; }
+.phone--link { display: block; cursor: pointer; }
+.phone--link .phone__play { transition: transform 0.4s var(--ease), background-color 0.4s; }
+.phone--link:hover .phone__play { transform: scale(1.12); background-color: rgba(255, 255, 255, 0.2); }
 .work__cat { display: inline-block; font-size: 12px; font-weight: 700; color: var(--forest); letter-spacing: 0.12em; margin-bottom: 12px; padding: 3px 12px; border-radius: 999px; background: var(--lime); }
 .work__title { font-weight: 700; font-size: clamp(21px, 5vw, 28px); color: var(--forest); line-height: 1.55; margin-bottom: 14px; }
 
