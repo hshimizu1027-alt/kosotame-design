@@ -500,6 +500,11 @@ h1, h2, h3 { font-feature-settings: "palt"; }
 }
 .flow__item.is-in::before { background: var(--lime); }
 .flow__step { font-family: var(--en); font-weight: 700; font-size: 13px; color: var(--moss); letter-spacing: 0.1em; text-transform: uppercase; }
+.flow__free {
+  display: inline-block; margin-left: 10px; padding: 1px 10px; border-radius: 999px;
+  background: var(--lime); color: var(--forest); font-family: var(--ja); font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; vertical-align: 1px;
+}
+.flow__cta { margin-top: 24px; min-height: 56px; padding: 0 28px; font-size: 15px; }
 .flow__item h3 { font-weight: 700; font-size: 21px; color: var(--forest); margin: 2px 0 8px; }
 
 /* ---------- 代表者紹介 ---------- */
