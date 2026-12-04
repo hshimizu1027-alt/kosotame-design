@@ -600,7 +600,7 @@ h1, h2, h3 { font-feature-settings: "palt"; }
   .work--reverse .work__visual { order: 2; }
   .work__visual { padding: 72px 20px; }
   .phone { width: 230px; }
-  .reason__list { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .reason__list { grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .flow__grid { grid-template-columns: 1fr 1.4fr; gap: 64px; }
   .flow__head { position: sticky; top: calc(var(--header-h) + 40px); align-self: start; }
   .profile__grid { grid-template-columns: 1fr 1.3fr; gap: 80px; }
