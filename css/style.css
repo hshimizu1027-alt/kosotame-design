@@ -514,6 +514,7 @@ h1, h2, h3 { font-feature-settings: "palt"; }
 .profile__role { font-size: 13px; font-weight: 700; color: var(--moss); letter-spacing: 0.12em; }
 .profile__name { font-size: 28px; font-weight: 700; color: var(--forest); margin: 2px 0 22px; letter-spacing: 0.08em; }
 .profile__text p + p { margin-top: 1em; }
+.profile__text strong { font-weight: 700; color: var(--forest); background: linear-gradient(transparent 62%, rgba(212, 245, 122, 0.85) 62%); }
 .profile__lead {
   position: relative; margin: 0 0 28px; padding: 22px 24px 22px 28px;
   border-radius: var(--radius); background: var(--forest); color: var(--paper);
