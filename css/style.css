@@ -652,6 +652,13 @@ h1, h2, h3 { font-feature-settings: "palt"; }
   .hero__title { font-size: min(calc((min(100vw, 1180px) - 2 * var(--gutter) - 48px) * 0.574 / 10.2), 80px); }
   .about__grid { grid-template-columns: 1.25fr 1fr; gap: 80px; align-items: center; }
   .about .section-head__ja { white-space: nowrap; }
+  .header__name, .nav__list a, .nav__cta { white-space: nowrap; }
+}
+
+/* 少し狭いパソコン画面では、メニューの間をつめて1行に収める */
+@media (min-width: 1024px) and (max-width: 1179px) {
+  .nav { gap: 20px; }
+  .nav__list { gap: 16px; }
 }
 
 /* =========================================================
